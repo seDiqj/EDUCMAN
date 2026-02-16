@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('class_student', function (Blueprint $table) {       
+            if (!Schema::hasColumn('class_student', 'enroll_date')) {      
+                $table->date('enroll_date')->nullable()->after('student_id');
+            }
+            if (!Schema::hasColumn('class_student', 'status')) {
+                $table->enum('status', ['active','completed','dropped'])->default('active')->after('enroll_date');
+            }
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('class_student', function (Blueprint $table) {       
+            $table->dropColumn(['enroll_date','status']);
+        });
+    }
+};
